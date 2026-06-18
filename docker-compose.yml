@@ -1,0 +1,31 @@
+# Revela — self-hosted image converter.
+# Start with:  docker compose up -d --build
+# Then open:   http://<this-machine>:8080
+
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      # See README for the full list. These match the in-app defaults.
+      MAX_FILES: "100"
+      MAX_FILE_SIZE_MB: "50"
+      FILE_TTL: "1h"
+      SWEEP_INTERVAL: "5m"
+    volumes:
+      - converter-data:/data
+    expose:
+      - "8080"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      # host:container — set HOST_PORT to publish on a different port,
+      # e.g. HOST_PORT=9000 docker compose up -d
+      - "${HOST_PORT:-8080}:8080"
+
+volumes:
+  converter-data:
