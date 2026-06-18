@@ -297,6 +297,21 @@ export default function App() {
     setProgress(0);
   }
 
+  function removeFile(file: ConvFile) {
+    if (file.previewUrl) URL.revokeObjectURL(file.previewUrl);
+    const remaining = files.filter((f) => f.id !== file.id);
+    if (remaining.length === 0) {
+      startOver();
+      return;
+    }
+    setFiles(remaining);
+    setTargetFormats((m) => {
+      const rest = { ...m };
+      delete rest[file.id];
+      return rest;
+    });
+  }
+
   function reorder(from: number, to: number) {
     setFiles((fs) => {
       const a = [...fs];
@@ -476,6 +491,7 @@ export default function App() {
                   }
                   onDownload={downloadFile}
                   onPreview={setPreview}
+                  onRemove={phase === "ready" ? removeFile : undefined}
                 />
               ))}
             </div>

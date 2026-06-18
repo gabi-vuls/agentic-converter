@@ -31,6 +31,7 @@ interface Props {
   onFormatChange: (fileId: string, key: string) => void;
   onDownload: (file: ConvFile) => void;
   onPreview: (file: ConvFile) => void;
+  onRemove?: (file: ConvFile) => void;
 }
 
 export function FileCard({
@@ -44,6 +45,7 @@ export function FileCard({
   onFormatChange,
   onDownload,
   onPreview,
+  onRemove,
 }: Props) {
   // Some source formats (HEIC, TIFF, PDF) can't be rendered by browsers as a
   // preview — fall back to an icon if the <img> fails to decode.
@@ -174,6 +176,18 @@ export function FileCard({
           </span>
         )}
       </div>
+
+      {/* Remove from batch */}
+      {onRemove && (
+        <button
+          onClick={() => onRemove(file)}
+          aria-label={`Remove ${file.originalName}`}
+          title="Remove"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-faint transition-colors hover:bg-[var(--ember-soft)] hover:text-ember"
+        >
+          <XIcon width={16} height={16} />
+        </button>
+      )}
     </motion.div>
   );
 }

@@ -55,17 +55,17 @@ export function Toggle({
       className="group flex items-center gap-3"
     >
       <span
-        className={`relative h-6 w-11 rounded-full border transition-colors duration-200 ${
+        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-200 ${
           checked ? "border-ember bg-ember" : "border-line bg-line"
         }`}
       >
         <span
-          className={`absolute top-0.5 h-[18px] w-[18px] rounded-full bg-raised shadow-sm transition-transform duration-200 ${
-            checked ? "translate-x-[22px]" : "translate-x-0.5"
+          className={`absolute top-1/2 h-[18px] w-[18px] -translate-y-1/2 rounded-full bg-raised shadow-sm transition-transform duration-200 ${
+            checked ? "translate-x-[23px]" : "translate-x-[3px]"
           }`}
         />
       </span>
-      <span className="text-sm font-500 text-ink">{label}</span>
+      {label && <span className="text-sm font-500 text-ink">{label}</span>}
     </button>
   );
 }
